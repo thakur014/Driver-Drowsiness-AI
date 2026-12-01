@@ -1,0 +1,17 @@
+{
+    "center_horizontal": 0.5469,
+    "center_vertical": 0.423,
+    "left_horizontal": 0.6483,
+    "right_horizontal": 0.4129,
+    "up_vertical": 0.3992,
+    "down_vertical": 0.2691,
+    "horizontal_left_threshold": 0.5976,
+    "horizontal_right_threshold": 0.4799,
+    "vertical_up_threshold": 0.4111,
+    "vertical_down_threshold": 0.3461,
+    "horizontal_orientation": "REVERSED",
+    "vertical_orientation": "REVERSED",
+    "center_horizontal_std": 0.0102,
+    "center_vertical_std": 0.0107,
+    "quality": "GOOD"
+}

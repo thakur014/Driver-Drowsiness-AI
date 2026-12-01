@@ -1,0 +1,303 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\ASUS\Downloads\Driver_Drowsiness_AI_updated\Driver_Drowsiness_AI\fusion\live_fusion_engine.py", line 1, in <module>
+    import cv2
+ModuleNotFoundError: No module named 'cv2'
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\ASUS\Downloads\Driver_Drowsiness_AI_updated\Driver_Drowsiness_AI\fusion\live_fusion_engine.py", line 1, in <module>
+    import cv2
+ModuleNotFoundError: No module named 'cv2'
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\ASUS\Downloads\Driver_Drowsiness_AI_updated\Driver_Drowsiness_AI\fusion\live_fusion_engine.py", line 1, in <module>
+    import cv2
+ModuleNotFoundError: No module named 'cv2'
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\ASUS\Downloads\Driver_Drowsiness_AI_updated\Driver_Drowsiness_AI\fusion\live_fusion_engine.py", line 1, in <module>
+    import cv2
+ModuleNotFoundError: No module named 'cv2'
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\ASUS\Downloads\Driver_Drowsiness_AI_updated\Driver_Drowsiness_AI\fusion\live_fusion_engine.py", line 1, in <module>
+    import cv2
+ModuleNotFoundError: No module named 'cv2'
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\ASUS\Pictures\Driver_Drowsiness_AI_updated\Driver_Drowsiness_AI\fusion\live_fusion_engine.py", line 1, in <module>
+    import cv2
+ModuleNotFoundError: No module named 'cv2'
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\ASUS\Pictures\Driver_Drowsiness_AI_updated\Driver_Drowsiness_AI\fusion\live_fusion_engine.py", line 1, in <module>
+    import cv2
+ModuleNotFoundError: No module named 'cv2'
+WARNING: Logging before InitGoogle() is written to STDERR
+W0000 00:00:1795244141.185157   24664 face_landmarker_graph.cc:180] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+W0000 00:00:1795244141.203807   16244 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1795244141.234348   27016 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1795244141.287432     388 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1795244141.315018   18764 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+Loading YOLO phone model...
+Session ID: 3
+
+================================================================================
+LIVE DRIVER INTELLIGENCE PIPELINE
+================================================================================
+ONE CAMERA -> DROWSINESS + ATTENTION + PHONE + FUSION
+
+Press Q to quit | M = mute/unmute sound.
+Session ID: 3
+================================================================================
+W0000 00:00:1795244142.777684   16736 landmark_projection_calculator.cc:81] Using NORM_RECT without IMAGE_DIMENSIONS is only supported for the square ROI. Provide IMAGE_DIMENSIONS or use PROJECTION_MATRIX.
+STOP REQUEST RECEIVED FROM DJANGO
+
+================================================================================
+LIVE FUSION ENGINE STOPPED
+Drowsiness Events : 1
+Distraction Events: 0
+Total Blinks      : 71
+Total Yawns       : 5
+================================================================================
+WARNING: Logging before InitGoogle() is written to STDERR
+W0000 00:00:1795244612.882463    3084 face_landmarker_graph.cc:180] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+W0000 00:00:1795244612.900173   24884 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1795244612.925530   33576 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1795244612.981151   33372 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1795244613.007906   16244 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+Loading YOLO phone model...
+Session ID: 4
+
+================================================================================
+LIVE DRIVER INTELLIGENCE PIPELINE
+================================================================================
+ONE CAMERA -> DROWSINESS + ATTENTION + PHONE + FUSION
+
+Press Q to quit | M = mute/unmute sound.
+Session ID: 4
+================================================================================
+W0000 00:00:1795244614.335646    4644 landmark_projection_calculator.cc:81] Using NORM_RECT without IMAGE_DIMENSIONS is only supported for the square ROI. Provide IMAGE_DIMENSIONS or use PROJECTION_MATRIX.
+STOP REQUEST RECEIVED FROM DJANGO
+
+================================================================================
+LIVE FUSION ENGINE STOPPED
+Drowsiness Events : 0
+Distraction Events: 0
+Total Blinks      : 4
+Total Yawns       : 2
+================================================================================
+WARNING: Logging before InitGoogle() is written to STDERR
+W0000 00:00:1795245042.458838   22596 face_landmarker_graph.cc:180] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+W0000 00:00:1795245042.521258   22852 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1795245042.555369   33716 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1795245042.617723   10932 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1795245042.639720   10932 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+Loading YOLO phone model...
+Session ID: 5
+
+================================================================================
+LIVE DRIVER INTELLIGENCE PIPELINE
+================================================================================
+ONE CAMERA -> DROWSINESS + ATTENTION + PHONE + FUSION
+
+Press Q to quit | M = mute/unmute sound.
+Session ID: 5
+================================================================================
+W0000 00:00:1795245043.977140   27020 landmark_projection_calculator.cc:81] Using NORM_RECT without IMAGE_DIMENSIONS is only supported for the square ROI. Provide IMAGE_DIMENSIONS or use PROJECTION_MATRIX.
+STOP REQUEST RECEIVED FROM DJANGO
+
+================================================================================
+LIVE FUSION ENGINE STOPPED
+Drowsiness Events : 0
+Distraction Events: 0
+Total Blinks      : 10
+Total Yawns       : 3
+================================================================================
+WARNING: Logging before InitGoogle() is written to STDERR
+W0000 00:00:1795245429.091008    6744 face_landmarker_graph.cc:180] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+W0000 00:00:1795245429.155854   32816 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1795245429.200233   26528 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1795245429.292734   22864 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1795245429.317316   29864 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+Loading YOLO phone model...
+Session ID: 6
+
+================================================================================
+LIVE DRIVER INTELLIGENCE PIPELINE
+================================================================================
+ONE CAMERA -> DROWSINESS + ATTENTION + PHONE + FUSION
+
+Press Q to quit | M = mute/unmute sound.
+Session ID: 6
+================================================================================
+W0000 00:00:1795245430.672060   33768 landmark_projection_calculator.cc:81] Using NORM_RECT without IMAGE_DIMENSIONS is only supported for the square ROI. Provide IMAGE_DIMENSIONS or use PROJECTION_MATRIX.
+STOP REQUEST RECEIVED FROM DJANGO
+
+================================================================================
+LIVE FUSION ENGINE STOPPED
+Drowsiness Events : 0
+Distraction Events: 0
+Total Blinks      : 3
+Total Yawns       : 1
+================================================================================
+WARNING: Logging before InitGoogle() is written to STDERR
+W0000 00:00:1795245527.577002   25948 face_landmarker_graph.cc:180] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+W0000 00:00:1795245527.593922    1584 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1795245527.622196    4456 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1795245527.653011   31904 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1795245527.680780   31904 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+Loading YOLO phone model...
+Session ID: 7
+
+================================================================================
+LIVE DRIVER INTELLIGENCE PIPELINE
+================================================================================
+ONE CAMERA -> DROWSINESS + ATTENTION + PHONE + FUSION
+
+Press Q to quit | M = mute/unmute sound.
+Session ID: 7
+================================================================================
+W0000 00:00:1795245528.784444   26576 landmark_projection_calculator.cc:81] Using NORM_RECT without IMAGE_DIMENSIONS is only supported for the square ROI. Provide IMAGE_DIMENSIONS or use PROJECTION_MATRIX.
+STOP REQUEST RECEIVED FROM DJANGO
+
+================================================================================
+LIVE FUSION ENGINE STOPPED
+Drowsiness Events : 0
+Distraction Events: 0
+Total Blinks      : 0
+Total Yawns       : 0
+================================================================================
+WARNING: Logging before InitGoogle() is written to STDERR
+W0000 00:00:1795246076.214952   17068 face_landmarker_graph.cc:180] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+W0000 00:00:1795246076.229677    9936 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1795246076.255922    3788 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1795246076.301324   30208 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1795246076.319845   30208 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+Loading YOLO phone model...
+Session ID: 8
+
+================================================================================
+LIVE DRIVER INTELLIGENCE PIPELINE
+================================================================================
+ONE CAMERA -> DROWSINESS + ATTENTION + PHONE + FUSION
+
+Press Q to quit | M = mute/unmute sound.
+Session ID: 8
+================================================================================
+W0000 00:00:1795246077.389364   21340 landmark_projection_calculator.cc:81] Using NORM_RECT without IMAGE_DIMENSIONS is only supported for the square ROI. Provide IMAGE_DIMENSIONS or use PROJECTION_MATRIX.
+STOP REQUEST RECEIVED FROM DJANGO
+
+================================================================================
+LIVE FUSION ENGINE STOPPED
+Drowsiness Events : 0
+Distraction Events: 0
+Total Blinks      : 6
+Total Yawns       : 1
+================================================================================
+WARNING: Logging before InitGoogle() is written to STDERR
+W0000 00:00:1795274332.726987   30460 face_landmarker_graph.cc:180] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+W0000 00:00:1795274332.747196   11500 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1795274332.774339   20100 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1795274332.836094   19580 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1795274332.863946    9808 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+Loading YOLO phone model...
+Session ID: 10
+
+================================================================================
+LIVE DRIVER INTELLIGENCE PIPELINE
+================================================================================
+ONE CAMERA -> DROWSINESS + ATTENTION + PHONE + FUSION
+
+Press Q to quit | M = mute/unmute sound.
+Session ID: 10
+================================================================================
+W0000 00:00:1795274334.239517   10532 landmark_projection_calculator.cc:81] Using NORM_RECT without IMAGE_DIMENSIONS is only supported for the square ROI. Provide IMAGE_DIMENSIONS or use PROJECTION_MATRIX.
+STOP REQUEST RECEIVED FROM DJANGO
+
+================================================================================
+LIVE FUSION ENGINE STOPPED
+Drowsiness Events : 1
+Distraction Events: 0
+Total Blinks      : 61
+Total Yawns       : 2
+================================================================================
+WARNING: Logging before InitGoogle() is written to STDERR
+W0000 00:00:1795274432.416794   30172 face_landmarker_graph.cc:180] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+W0000 00:00:1795274432.428456   29216 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1795274432.449684   21596 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1795274432.489248    6436 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1795274432.508465   23484 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+Loading YOLO phone model...
+Session ID: 11
+
+================================================================================
+LIVE DRIVER INTELLIGENCE PIPELINE
+================================================================================
+ONE CAMERA -> DROWSINESS + ATTENTION + PHONE + FUSION
+
+Press Q to quit | M = mute/unmute sound.
+Session ID: 11
+================================================================================
+W0000 00:00:1795274433.683302    3092 landmark_projection_calculator.cc:81] Using NORM_RECT without IMAGE_DIMENSIONS is only supported for the square ROI. Provide IMAGE_DIMENSIONS or use PROJECTION_MATRIX.
+STOP REQUEST RECEIVED FROM DJANGO
+
+================================================================================
+LIVE FUSION ENGINE STOPPED
+Drowsiness Events : 1
+Distraction Events: 0
+Total Blinks      : 23
+Total Yawns       : 2
+================================================================================
+WARNING: Logging before InitGoogle() is written to STDERR
+W0000 00:00:1795971373.050160   14972 face_landmarker_graph.cc:181] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+W0000 00:00:1795971373.063856   22180 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1795971373.081055   18564 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+INFO: [environment.cc:36] Creating LiteRT environment with options
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=000001F014D33870, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+INFO: [compiled_model.cc:1022] Flatbuffer model initialized directly from incoming litert model.
+INFO: [environment.cc:36] Creating LiteRT environment with options
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=000001F014D38AF0, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+INFO: [compiled_model.cc:1022] Flatbuffer model initialized directly from incoming litert model.
+Loading YOLO phone model...
+Session ID: 12
+
+================================================================================
+LIVE DRIVER INTELLIGENCE PIPELINE
+================================================================================
+ONE CAMERA -> DROWSINESS + ATTENTION + PHONE + FUSION
+
+Press Q to quit | M = mute/unmute sound.
+Session ID: 12
+================================================================================
+W0000 00:00:1795971374.431289   15740 inference_runner_litert.cc:1433] Input tensor memory is not aligned according to LiteRt's memory alignment requirements. Reallocating memory and copying data.
+W0000 00:00:1795971374.461217   24544 landmark_projection_calculator.cc:81] Using NORM_RECT without IMAGE_DIMENSIONS is only supported for the square ROI. Provide IMAGE_DIMENSIONS or use PROJECTION_MATRIX.
+STOP REQUEST RECEIVED FROM DJANGO
+INFO: [accelerator_registry.cc:43] DestroyAccelerator: ptr=000001F014D33870, name=CpuAccelerator
+INFO: [accelerator_registry.cc:43] DestroyAccelerator: ptr=000001F014D38AF0, name=CpuAccelerator
+
+================================================================================
+LIVE FUSION ENGINE STOPPED
+Drowsiness Events : 0
+Distraction Events: 2
+Total Blinks      : 13
+Total Yawns       : 1
+================================================================================

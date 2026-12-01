@@ -1,0 +1,17 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}DriveGuard AI{% endblock %}</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'css/auth.css' %}">
+</head>
+<body class="auth-page">
+<main class="auth-card">
+  <a class="auth-brand" href="{% url 'landing' %}"><span class="auth-logo">DG</span>DriveGuard AI</a>
+  {% block body %}{% endblock %}
+  <a class="auth-back" href="{% url 'landing' %}">Back to home</a>
+</main>
+</body>
+</html>

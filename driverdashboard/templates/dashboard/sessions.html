@@ -1,0 +1,96 @@
+{% extends "dashboard/base.html" %}
+
+{% block content %}
+
+<div class="page-header">
+    <h1>Driver Sessions</h1>
+    <p>Complete history of recorded driving sessions.</p>
+</div>
+
+
+<div class="sessions-container">
+
+    {% if sessions %}
+
+        {% for session in sessions %}
+
+        <div class="session-card">
+
+            <div class="session-header">
+
+                <div>
+                    <span>SESSION #{{ session.id }}</span>
+                    <h2>{{ session.final_state }}</h2>
+                </div>
+
+                <div class="safety-score">
+                    {{ session.safety_score }}
+                    <small>/100</small>
+                </div>
+
+            </div>
+
+
+            <div class="session-info">
+
+                <div>
+                    <small>STARTED</small>
+                    <strong>
+                        {{ session.started_at }}
+                    </strong>
+                </div>
+
+                <div>
+                    <small>DURATION</small>
+                    <strong>
+                        {{ session.duration_seconds|floatformat:1 }} sec
+                    </strong>
+                </div>
+
+                <div>
+                    <small>RISK</small>
+                    <strong>
+                        {{ session.final_risk }}/100
+                    </strong>
+                </div>
+
+            </div>
+
+
+            <div class="session-footer">
+
+                <span>
+                    Status:
+                    {{ session.final_state }}
+                </span>
+
+                <button type="button">
+                    <a
+                    href="{% url 'session_details' session.id %}"
+                    class="session-details-btn"
+>
+                    VIEW DETAILS →
+                </a>
+                </button>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="empty-state">
+            <h2>No Sessions Found</h2>
+            <p>
+                Start the Driver Drowsiness AI system
+                to create your first session.
+            </p>
+        </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

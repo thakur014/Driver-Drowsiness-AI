@@ -1,0 +1,18 @@
+{% extends 'registration/auth_base.html' %}
+{% block title %}Login | DriveGuard AI{% endblock %}
+{% block body %}
+<h1>Welcome back</h1>
+<p class="auth-sub">Log in to see your driver safety dashboard.</p>
+<form method="post" novalidate>
+  {% csrf_token %}
+  <input type="hidden" name="next" value="{{ next }}">
+  {% for e in form.non_field_errors %}<p class="auth-error">{{ e }}</p>{% endfor %}
+  {% for field in form %}
+    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+    {{ field }}
+    {% for e in field.errors %}<p class="auth-error">{{ e }}</p>{% endfor %}
+  {% endfor %}
+  <button class="auth-btn" type="submit">Login</button>
+</form>
+<p class="auth-switch">New here? <a href="{% url 'signup' %}">Create an account</a></p>
+{% endblock %}

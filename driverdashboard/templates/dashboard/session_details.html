@@ -1,0 +1,1335 @@
+{% extends "dashboard/base.html" %}
+
+{% block content %}
+
+<div class="page-header">
+
+    <h1>
+        Session #{{ session.id }}
+    </h1>
+
+    <p>
+        Detailed analysis of this driving session.
+    </p>
+
+</div>
+
+
+{% if session %}
+
+<div class="session-details-container">
+
+
+    <!-- =====================================================
+         SESSION OVERVIEW
+    ====================================================== -->
+
+    <div class="details-card">
+
+        <div class="details-card-header">
+
+            <div>
+                <span class="details-label">
+                    SESSION OVERVIEW
+                </span>
+
+                <h2>
+                    {{ session.final_state }}
+                </h2>
+            </div>
+
+            <div class="details-safety-score">
+
+                {{ session.safety_score }}
+
+                <small>/100</small>
+
+            </div>
+
+        </div>
+
+
+        <div class="details-grid">
+
+            <div class="detail-item">
+
+                <span>SESSION ID</span>
+
+                <strong>
+                    #{{ session.id }}
+                </strong>
+
+            </div>
+
+
+            <div class="detail-item">
+
+                <span>STARTED</span>
+
+                <strong>
+                    {{ session.started_at }}
+                </strong>
+
+            </div>
+
+
+            <div class="detail-item">
+
+                <span>ENDED</span>
+
+                <strong>
+                    {{ session.ended_at|default:"Active" }}
+                </strong>
+
+            </div>
+
+
+            <div class="detail-item">
+
+                <span>DURATION</span>
+
+                <strong>
+                    {{ session.duration_seconds|floatformat:1 }} sec
+                </strong>
+
+            </div>
+
+
+            <div class="detail-item">
+
+                <span>FINAL RISK</span>
+
+                <strong>
+                    {{ session.final_risk }}/100
+                </strong>
+
+            </div>
+
+
+            <div class="detail-item">
+
+                <span>FINAL STATE</span>
+
+                <strong>
+                    {{ session.final_state }}
+                </strong>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =====================================================
+         ANALYTICS
+    ====================================================== -->
+
+    {% if analytics %}
+
+    <div class="details-card">
+
+        <div class="details-card-header">
+
+            <div>
+
+                <span class="details-label">
+                    SESSION ANALYTICS
+                </span>
+
+                <h2>
+                    Driver Intelligence
+                </h2>
+
+            </div>
+
+        </div>
+
+
+        <div class="analytics-grid">
+
+
+            <div class="analytics-item">
+
+                <span>AVERAGE RISK</span>
+
+                <strong>
+                    {{ analytics.average_risk|default:0|floatformat:1 }}
+                </strong>
+
+            </div>
+
+
+            <div class="analytics-item">
+
+                <span>MAXIMUM RISK</span>
+
+                <strong>
+                    {{ analytics.maximum_risk|default:0|floatformat:1 }}
+                </strong>
+
+            </div>
+
+
+            <div class="analytics-item">
+
+                <span>AVERAGE EAR</span>
+
+                <strong>
+                    {{ analytics.average_ear|default:0|floatformat:3 }}
+                </strong>
+
+            </div>
+
+
+            <div class="analytics-item">
+
+                <span>MINIMUM EAR</span>
+
+                <strong>
+                    {{ analytics.minimum_ear|default:0|floatformat:3 }}
+                </strong>
+
+            </div>
+
+
+            <div class="analytics-item">
+
+                <span>AVERAGE PERCLOS</span>
+
+                <strong>
+                    {{ analytics.average_perclos|default:0|floatformat:1 }}%
+                </strong>
+
+            </div>
+
+
+            <div class="analytics-item">
+
+                <span>MAX PERCLOS</span>
+
+                <strong>
+                    {{ analytics.maximum_perclos|default:0|floatformat:1 }}%
+                </strong>
+
+            </div>
+
+
+            <div class="analytics-item">
+
+                <span>AVERAGE MAR</span>
+
+                <strong>
+                    {{ analytics.average_mar|default:0|floatformat:3 }}
+                </strong>
+
+            </div>
+
+
+            <div class="analytics-item">
+
+                <span>MAX MAR</span>
+
+                <strong>
+                    {{ analytics.maximum_mar|default:0|floatformat:3 }}
+                </strong>
+
+            </div>
+
+
+            <div class="analytics-item">
+
+                <span>BLINK RATE</span>
+
+                <strong>
+                    {{ analytics.average_blink_rate|default:0|floatformat:1 }}/min
+                </strong>
+
+            </div>
+
+
+            <div class="analytics-item">
+
+                <span>MAX YAWS</span>
+
+                <strong>
+                    {{ analytics.maximum_yawns|default:0 }}
+                </strong>
+
+            </div>
+
+
+            <div class="analytics-item">
+
+                <span>WARNING SAMPLES</span>
+
+                <strong>
+                    {{ analytics.warning_samples|default:0 }}
+                </strong>
+
+            </div>
+
+
+            <div class="analytics-item">
+
+                <span>SAMPLES</span>
+
+                <strong>
+                    {{ analytics.sample_count|default:0 }}
+                </strong>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    {% endif %}
+
+
+
+    <!-- =====================================================
+         RISK TIMELINE
+    ====================================================== -->
+
+    <div class="details-card">
+
+        <div class="details-card-header">
+
+            <div>
+
+                <span class="details-label">
+                    RISK TIMELINE
+                </span>
+
+                <h2>
+                    Session Risk Monitoring
+                </h2>
+
+            </div>
+
+        </div>
+
+
+        <div class="details-chart-container">
+
+            <canvas id="sessionRiskChart"></canvas>
+
+        </div>
+
+    </div>
+
+<!-- =====================================================
+     EVENT INTELLIGENCE
+====================================================== -->
+
+{% if events %}
+
+<div class="details-card event-intelligence-card">
+
+    <div class="details-card-header">
+
+        <div>
+
+            <span class="details-label">
+                EVENT INTELLIGENCE
+            </span>
+
+            <h2>
+                Driver Event Analysis
+            </h2>
+
+        </div>
+
+    </div>
+
+
+    <!-- =================================================
+         EVENT SUMMARY
+    ================================================== -->
+
+    <div class="event-summary-grid">
+
+        <div class="event-summary-item">
+
+            <span class="event-dot drowsiness-dot"></span>
+
+            <div>
+                <small>DROWSINESS</small>
+                <strong id="drowsinessEventCount">0</strong>
+            </div>
+
+        </div>
+
+
+        <div class="event-summary-item">
+
+            <span class="event-dot warning-dot"></span>
+
+            <div>
+                <small>WARNING</small>
+                <strong id="warningEventCount">0</strong>
+            </div>
+
+        </div>
+
+
+        <div class="event-summary-item">
+
+            <span class="event-dot high-risk-dot"></span>
+
+            <div>
+                <small>HIGH RISK</small>
+                <strong id="highRiskEventCount">0</strong>
+            </div>
+
+        </div>
+
+
+        <div class="event-summary-item">
+
+            <span class="event-dot phone-dot"></span>
+
+            <div>
+                <small>PHONE</small>
+                <strong id="phoneEventCount">0</strong>
+            </div>
+
+        </div>
+
+
+        <div class="event-summary-item">
+
+            <span class="event-dot distraction-dot"></span>
+
+            <div>
+                <small>DISTRACTION</small>
+                <strong id="distractionEventCount">0</strong>
+            </div>
+
+        </div>
+
+
+        <div class="event-summary-item">
+
+            <span class="event-dot recovery-dot"></span>
+
+            <div>
+                <small>RECOVERY</small>
+                <strong id="recoveryEventCount">0</strong>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =================================================
+         EVENT LOG
+    ================================================== -->
+
+    <div class="event-log">
+
+        <div class="event-log-header">
+
+            <span>TIME</span>
+            <span>EVENT</span>
+            <span>SEVERITY</span>
+            <span>MESSAGE</span>
+
+        </div>
+
+
+        <div id="eventLogContainer">
+
+            <!-- JavaScript will populate events -->
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endif %}
+
+    <!-- =====================================================
+         BACK BUTTON
+    ====================================================== -->
+
+    <div class="details-actions">
+
+        <a
+            href="{% url 'sessions' %}"
+            class="back-sessions-btn"
+        >
+            ← BACK TO SESSIONS
+        </a>
+
+    </div>
+
+
+</div>
+
+
+{% else %}
+
+<!-- =====================================================
+     SESSION NOT FOUND
+====================================================== -->
+
+<div class="empty-state">
+
+    <h2>
+        Session Not Found
+    </h2>
+
+    <p>
+        The requested driver session does not exist.
+    </p>
+
+    <a
+        href="{% url 'sessions' %}"
+        class="back-sessions-btn"
+    >
+        ← BACK TO SESSIONS
+    </a>
+
+</div>
+
+{% endif %}
+
+
+{% if timeline %}
+
+{{ timeline|json_script:"session-timeline-data" }}
+
+{{ events|json_script:"session-events-data" }}
+
+<script>
+
+document.addEventListener(
+    "DOMContentLoaded",
+    function () {
+
+        /* =====================================================
+           GET DATA FROM DJANGO
+        ===================================================== */
+
+        const timelineElement =
+            document.getElementById(
+                "session-timeline-data"
+            );
+
+        const eventsElement =
+            document.getElementById(
+                "session-events-data"
+            );
+
+        const canvas =
+            document.getElementById(
+                "sessionRiskChart"
+            );
+
+
+        if (!timelineElement || !canvas) {
+            return;
+        }
+
+
+        /* =====================================================
+           PARSE DATA
+        ===================================================== */
+
+        const timeline =
+            JSON.parse(
+                timelineElement.textContent
+            );
+
+
+        const events =
+            eventsElement
+                ? JSON.parse(
+                    eventsElement.textContent
+                )
+                : [];
+
+
+        /* =====================================================
+           TIMELINE LABELS
+        ===================================================== */
+
+        const labels =
+            timeline.map(
+                item => item.timestamp
+            );
+
+
+        const riskValues =
+            timeline.map(
+                item => Number(
+                    item.risk_score || 0
+                )
+            );
+
+
+        /* =====================================================
+           EVENT POINTS
+        ===================================================== */
+        /* =====================================================
+   ROBUST EVENT MATCHING
+===================================================== */
+
+function getTimestampValue(timestamp) {
+
+    const value =
+        new Date(timestamp).getTime();
+
+    return Number.isNaN(value)
+        ? null
+        : value;
+}
+
+
+function getNearestEvents(
+    timestamp,
+    maxGapMs = 2000
+) {
+
+    const sampleTime =
+        getTimestampValue(timestamp);
+
+
+    if (sampleTime === null) {
+        return [];
+    }
+
+
+    return events.filter(
+        function (event) {
+
+            const eventTime =
+                getTimestampValue(
+                    event.timestamp
+                );
+
+
+            if (eventTime === null) {
+                return false;
+            }
+
+
+            const difference =
+                Math.abs(
+                    eventTime -
+                    sampleTime
+                );
+
+
+            return difference <= maxGapMs;
+
+        }
+    );
+
+}
+
+/* =====================================================
+   EVENT VISUAL STYLE
+===================================================== */
+
+function getEventColor(event) {
+
+    const type =
+        String(
+            event.event_type || ""
+        ).toUpperCase();
+
+    const severity =
+        String(
+            event.severity || ""
+        ).toUpperCase();
+
+
+    if (
+        type.includes("DROWSINESS")
+    ) {
+        return "#ff5368";
+    }
+
+
+    if (
+        type.includes("DISTRACTION")
+    ) {
+        return "#ff8a1f";
+    }
+
+
+    if (
+        type.includes("PHONE")
+    ) {
+        return "#62d7ff";
+    }
+
+
+    if (
+        type.includes("RECOVER")
+    ) {
+        return "#36d6a0";
+    }
+
+
+    if (
+        type.includes("CRITICAL") ||
+        severity.includes("CRITICAL")
+    ) {
+        return "#ff5368";
+    }
+
+
+    if (
+        type.includes("HIGH RISK") ||
+        severity.includes("HIGH RISK")
+    ) {
+        return "#ff8a1f";
+    }
+
+
+    if (
+        type.includes("WARNING") ||
+        severity.includes("WARNING")
+    ) {
+        return "#ffc247";
+    }
+
+
+    return "#62d7ff";
+}
+
+/* =====================================================
+   EVENT POINTS
+===================================================== */
+
+/* =====================================================
+   EVENT POINTS + COLORS
+===================================================== */
+
+const eventPoints =
+    timeline.map(
+        function (item) {
+
+            const matchingEvents =
+                getNearestEvents(
+                    item.timestamp
+                );
+
+
+            if (
+                matchingEvents.length > 0
+            ) {
+
+                return {
+                    radius: 7,
+                    hoverRadius: 11,
+                    color:
+                        getEventColor(
+                            matchingEvents[0]
+                        )
+                };
+
+            }
+
+
+            return {
+                radius: 2,
+                hoverRadius: 4,
+                color: "#62d7ff"
+            };
+
+        }
+    );
+
+        /* =====================================================
+           RISK ZONE BACKGROUND
+        ===================================================== */
+
+        const riskZonePlugin = {
+
+            id: "riskZones",
+
+            beforeDraw: function (chart) {
+
+                const {
+                    ctx,
+                    chartArea,
+                    scales
+                } = chart;
+
+
+                if (!chartArea) {
+                    return;
+                }
+
+
+                const y =
+                    scales.y;
+
+
+                const zones = [
+
+                    {
+                        min: 0,
+                        max: 45,
+                        opacity: 0.035
+                    },
+
+                    {
+                        min: 45,
+                        max: 65,
+                        opacity: 0.045
+                    },
+
+                    {
+                        min: 65,
+                        max: 85,
+                        opacity: 0.055
+                    },
+
+                    {
+                        min: 85,
+                        max: 100,
+                        opacity: 0.07
+                    }
+
+                ];
+
+
+                zones.forEach(
+                    function (zone) {
+
+                        const top =
+                            y.getPixelForValue(
+                                zone.max
+                            );
+
+                        const bottom =
+                            y.getPixelForValue(
+                                zone.min
+                            );
+
+
+                        ctx.save();
+
+
+                        ctx.fillStyle =
+                            "rgba(255,255,255," +
+                            zone.opacity +
+                            ")";
+
+
+                        ctx.fillRect(
+                            chartArea.left,
+                            top,
+                            chartArea.right -
+                            chartArea.left,
+                            bottom - top
+                        );
+
+
+                        ctx.restore();
+
+                    }
+                );
+
+            }
+
+        };
+
+
+        /* =====================================================
+           CREATE CHART
+        ===================================================== */
+
+        new Chart(
+            canvas,
+            {
+
+                type: "line",
+
+
+                plugins: [
+                    riskZonePlugin
+                ],
+
+
+                data: {
+
+                    labels: labels,
+
+
+                    datasets: [
+
+                        {
+
+                            label:
+                                "Driver Risk Score",
+
+
+                            data:
+                                riskValues,
+
+
+                            tension:
+                                0.35,
+
+
+                            fill:
+                                true,
+
+
+                            borderWidth:
+                                2,
+
+
+                            pointRadius:
+                                eventPoints.map(
+                                    point =>
+                                        point.radius
+                                ),
+
+
+                            pointHoverRadius:
+                                eventPoints.map(
+                                    point =>
+                                        point.hoverRadius
+                                ),
+
+
+                            pointBorderWidth:
+                                2,
+
+
+                            pointBackgroundColor:
+                            eventPoints.map(
+                                 point => point.color
+                                 ),
+
+                            pointBorderColor:
+                                "#ffffff",
+
+                        }
+
+                    ]
+
+                },
+
+
+                options: {
+
+                    responsive:
+                        true,
+
+
+                    maintainAspectRatio:
+                        false,
+
+
+                    interaction: {
+
+                        intersect:
+                            false,
+
+                        mode:
+                            "index"
+
+                    },
+
+
+                    scales: {
+
+                        y: {
+
+                            min:
+                                0,
+
+                            max:
+                                100,
+
+
+                            ticks: {
+
+                                stepSize:
+                                    20
+
+                            }
+
+                        }
+
+                    },
+
+
+                    plugins: {
+
+                        legend: {
+
+                            display:
+                                true
+
+                        },
+
+
+                        tooltip: {
+
+                            callbacks: {
+
+                                afterLabel:
+    function (
+        context
+    ) {
+
+        const index =
+            context.dataIndex;
+
+
+        const matchingEvents =
+            getNearestEvents(
+                labels[index]
+            );
+
+
+        if (
+            matchingEvents.length === 0
+        ) {
+
+            return "";
+
+        }
+
+
+        const lines = [
+            ""
+        ];
+
+
+        matchingEvents.forEach(
+            function (event) {
+
+                lines.push(
+                    "EVENT: " +
+                    event.event_type
+                );
+
+                lines.push(
+                    "SEVERITY: " +
+                    event.severity
+                );
+
+                lines.push(
+                    "MESSAGE: " +
+                    event.message
+                );
+
+                lines.push("");
+
+            }
+        );
+
+
+        return lines;
+
+    }
+
+                            }
+
+                        }
+
+                    }
+
+                }
+
+            }
+
+        );
+
+
+        /* =====================================================
+   EVENT SUMMARY + EVENT LOG
+===================================================== */
+
+const drowsinessCount =
+    document.getElementById(
+        "drowsinessEventCount"
+    );
+
+const warningCount =
+    document.getElementById(
+        "warningEventCount"
+    );
+
+const highRiskCount =
+    document.getElementById(
+        "highRiskEventCount"
+    );
+
+const phoneCount =
+    document.getElementById(
+        "phoneEventCount"
+    );
+
+const distractionCount =
+    document.getElementById(
+        "distractionEventCount"
+    );
+
+const recoveryCount =
+    document.getElementById(
+        "recoveryEventCount"
+    );
+
+
+let drowsinessEvents = 0;
+let warningEvents = 0;
+let highRiskEvents = 0;
+let phoneEvents = 0;
+let distractionEvents = 0;
+let recoveryEvents = 0;
+
+
+events.forEach(
+    function (event) {
+
+        const type =
+            String(
+                event.event_type || ""
+            ).toUpperCase();
+
+        const severity =
+            String(
+                event.severity || ""
+            ).toUpperCase();
+
+
+        if (
+            type.includes("DROWSINESS")
+        ) {
+
+            drowsinessEvents++;
+
+        }
+
+
+        if (
+            type.includes("WARNING") ||
+            severity === "WARNING"
+        ) {
+
+            warningEvents++;
+
+        }
+
+
+        if (
+            type.includes("HIGH RISK") ||
+            severity.includes("HIGH RISK")
+        ) {
+
+            highRiskEvents++;
+
+        }
+
+
+        if (
+            type.includes("PHONE")
+        ) {
+
+            phoneEvents++;
+
+        }
+
+
+        if (
+            type.includes("DISTRACTION")
+        ) {
+
+            distractionEvents++;
+
+        }
+
+
+        if (
+            type.includes("RECOVER")
+        ) {
+
+            recoveryEvents++;
+
+        }
+
+    }
+);
+
+
+/* =====================================================
+   UPDATE COUNTERS
+===================================================== */
+
+if (drowsinessCount) {
+    drowsinessCount.textContent =
+        drowsinessEvents;
+}
+
+if (warningCount) {
+    warningCount.textContent =
+        warningEvents;
+}
+
+if (highRiskCount) {
+    highRiskCount.textContent =
+        highRiskEvents;
+}
+
+if (phoneCount) {
+    phoneCount.textContent =
+        phoneEvents;
+}
+
+if (distractionCount) {
+    distractionCount.textContent =
+        distractionEvents;
+}
+
+if (recoveryCount) {
+    recoveryCount.textContent =
+        recoveryEvents;
+}
+
+
+/* =====================================================
+   EVENT LOG
+===================================================== */
+
+const eventLogContainer =
+    document.getElementById(
+        "eventLogContainer"
+    );
+
+
+if (
+    eventLogContainer &&
+    events.length > 0
+) {
+
+    events.forEach(
+        function (event) {
+
+            const row =
+                document.createElement(
+                    "div"
+                );
+
+            row.className =
+                "event-log-row";
+
+
+            const type =
+                String(
+                    event.event_type || "EVENT"
+                ).toUpperCase();
+
+
+            const severity =
+                String(
+                    event.severity || "INFO"
+                ).toUpperCase();
+
+
+            let eventClass =
+                "event-info";
+
+
+            if (
+                type.includes("DROWSINESS")
+            ) {
+
+                eventClass =
+                    "event-danger";
+
+            }
+            else if (
+                type.includes("HIGH RISK")
+            ) {
+
+                eventClass =
+                    "event-high-risk";
+
+            }
+            else if (
+                type.includes("WARNING")
+            ) {
+
+                eventClass =
+                    "event-warning";
+
+            }
+            else if (
+                type.includes("PHONE")
+            ) {
+
+                eventClass =
+                    "event-phone";
+
+            }
+            else if (
+                type.includes("DISTRACTION")
+            ) {
+
+                eventClass =
+                    "event-distraction";
+
+            }
+            else if (
+                type.includes("RECOVER")
+            ) {
+
+                eventClass =
+                    "event-recovery";
+
+            }
+
+
+            row.innerHTML = `
+
+                <div class="event-time">
+                    ${event.timestamp}
+                </div>
+
+                <div class="event-name ${eventClass}">
+                    ${type}
+                </div>
+
+                <div class="event-severity ${eventClass}">
+                    ${severity}
+                </div>
+
+                <div class="event-message">
+                    ${event.message || "No message"}
+                </div>
+
+            `;
+
+
+            eventLogContainer.appendChild(
+                row
+            );
+
+        }
+    );
+
+}
+
+    }
+);
+
+</script>
+
+{% endif %}
+
+{% endblock %}

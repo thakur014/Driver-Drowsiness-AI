@@ -1,0 +1,305 @@
+{% extends "dashboard/base.html" %}
+
+{% block title %}
+Alerts | DriveGuard AI
+{% endblock %}
+
+{% block page_title %}
+Safety Alerts
+{% endblock %}
+
+
+{% block content %}
+
+<div class="alerts-page">
+
+
+    <!-- =====================================================
+         PAGE INTRO
+    ====================================================== -->
+
+    <div class="page-header">
+
+        <h1>
+            Safety Alert Center
+        </h1>
+
+        <p>
+            Real-time safety events and recorded driver alerts.
+        </p>
+
+    </div>
+
+
+    <!-- =====================================================
+         ALERT SUMMARY
+    ====================================================== -->
+
+    <div class="alert-summary-grid">
+
+
+        <div class="alert-summary-card">
+
+            <span class="summary-label">
+                TOTAL ALERTS
+            </span>
+
+            <strong>
+                {{ alerts|length }}
+            </strong>
+
+            <small>
+                Recorded events
+            </small>
+
+        </div>
+
+
+        <div class="alert-summary-card">
+
+            <span class="summary-label">
+                HIGH RISK
+            </span>
+
+            <strong>
+
+                {% with count=0 %}
+
+                    {% for alert in alerts %}
+
+                        {% if alert.severity == "HIGH RISK" %}
+                            {{ forloop.counter }}
+                        {% endif %}
+
+                    {% endfor %}
+
+                {% endwith %}
+
+            </strong>
+
+            <small>
+                High severity events
+            </small>
+
+        </div>
+
+
+        <div class="alert-summary-card">
+
+            <span class="summary-label">
+                DROWSINESS
+            </span>
+
+            <strong>
+
+                {% for alert in alerts %}
+
+                    {% if alert.category == "DROWSINESS" %}
+                        {{ forloop.counter }}
+                    {% endif %}
+
+                {% empty %}
+                    0
+                {% endfor %}
+
+            </strong>
+
+            <small>
+                Fatigue events
+            </small>
+
+        </div>
+
+
+        <div class="alert-summary-card">
+
+            <span class="summary-label">
+                DISTRACTION
+            </span>
+
+            <strong>
+
+                {% for alert in alerts %}
+
+                    {% if alert.category == "DISTRACTION" %}
+                        {{ forloop.counter }}
+                    {% endif %}
+
+                {% empty %}
+                    0
+                {% endfor %}
+
+            </strong>
+
+            <small>
+                Attention events
+            </small>
+
+        </div>
+
+
+    </div>
+
+
+    <!-- =====================================================
+         ALERT LIST
+    ====================================================== -->
+
+    <div class="details-card alerts-list-card">
+
+
+        <div class="details-card-header">
+
+            <div>
+
+                <span class="details-label">
+                    SAFETY EVENTS
+                </span>
+
+                <h2>
+                    Alert History
+                </h2>
+
+            </div>
+
+        </div>
+
+
+        {% if alerts %}
+
+
+        <div class="alerts-list">
+
+
+            {% for alert in alerts %}
+
+
+            <div class="alert-row">
+
+
+                <!-- ALERT ICON -->
+
+                <div class="alert-icon">
+
+                    {% if alert.category == "DROWSINESS" %}
+
+                        😴
+
+                    {% elif alert.category == "DISTRACTION" %}
+
+                        ⚠
+
+                    {% elif alert.category == "PHONE" %}
+
+                        📱
+
+                    {% elif alert.category == "RECOVERY" %}
+
+                        ✓
+
+                    {% else %}
+
+                        !
+
+                    {% endif %}
+
+                </div>
+
+
+                <!-- ALERT INFORMATION -->
+
+                <div class="alert-main">
+
+
+                    <div class="alert-top-line">
+
+                        <strong>
+                            {{ alert.event_type }}
+                        </strong>
+
+
+                        <span class="alert-severity">
+
+                            {{ alert.severity }}
+
+                        </span>
+
+                    </div>
+
+
+                    <p>
+                        {{ alert.message }}
+                    </p>
+
+
+                    <div class="alert-meta">
+
+                        <span>
+                            Session #{{ alert.session_id }}
+                        </span>
+
+                        <span>
+                            {{ alert.timestamp }}
+                        </span>
+
+                    </div>
+
+
+                </div>
+
+
+                <!-- RISK -->
+
+                <div class="alert-risk">
+
+                    <strong>
+                        {{ alert.risk_score }}
+                    </strong>
+
+                    <small>
+                        RISK
+                    </small>
+
+                </div>
+
+
+            </div>
+
+
+            {% endfor %}
+
+
+        </div>
+
+
+        {% else %}
+
+
+        <!-- EMPTY STATE -->
+
+        <div class="alerts-empty">
+
+            <div class="empty-icon">
+                ✓
+            </div>
+
+            <h2>
+                No Safety Alerts
+            </h2>
+
+            <p>
+                No recorded safety events are available yet.
+            </p>
+
+        </div>
+
+
+        {% endif %}
+
+
+    </div>
+
+
+</div>
+
+{% endblock %}

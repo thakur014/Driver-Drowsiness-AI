@@ -1,0 +1,183 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}DriveGuard AI{% endblock %}</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>.logout-btn{background:transparent;color:#a7b4c1;border:1px solid rgba(255,255,255,.09);border-radius:9px;padding:7px 12px;cursor:pointer;font:inherit}.logout-btn:hover{border-color:#ff8a1f;color:#f4f7fa}</style>
+
+</head>
+
+<body>
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">DG</div>
+
+            <div>
+                <h2>DriveGuard</h2>
+                <span>AI SAFETY SYSTEM</span>
+            </div>
+        </div>
+
+
+        <nav class="sidebar-nav">
+
+
+    <!-- ================= OVERVIEW ================= -->
+
+    <a
+        href="{% url 'home' %}"
+        class="nav-item {% if request.resolver_match.url_name == 'home' %}active{% endif %}"
+    >
+        <span>⌂</span>
+        <span>Overview</span>
+    </a>
+
+
+    <!-- ================= LIVE MONITOR ================= -->
+
+    <a
+        href="{% url 'live_monitor' %}"
+        class="nav-item
+        {% if request.resolver_match.url_name == 'live_monitor' %}active{% endif %}"
+    >
+        <span>◉</span>
+        <span>Live Monitor</span>
+    </a>
+
+
+    <!-- ================= SESSIONS ================= -->
+
+    <a
+        href="{% url 'sessions' %}"
+        class="nav-item
+        {% if request.resolver_match.url_name == 'sessions' %}
+            active
+        {% endif %}
+        {% if request.resolver_match.url_name == 'session_details' %}
+            active
+        {% endif %}"
+    >
+        <span>◷</span>
+        <span>Sessions</span>
+    </a>
+
+
+    <!-- ================= ANALYTICS ================= -->
+
+    <a
+        href="{% url 'analytics' %}"
+        class="nav-item
+        {% if request.resolver_match.url_name == 'analytics' %}
+        active
+        {% endif %}"
+    >   
+        <span>◈</span>
+        <span>Analytics</span>
+    </a>
+
+
+    <!-- ================= ALERTS ================= -->
+
+    <a
+        href="{% url 'alerts' %}"
+        class="nav-item
+        {% if request.resolver_match.url_name == 'alerts' %}
+        active
+        {% endif %}"
+    >
+        <span>⚠</span>
+        <span>Alerts</span>
+    </a>
+
+
+</nav>
+
+
+        <div class="sidebar-bottom">
+
+            <div class="system-status">
+                <span class="status-dot"></span>
+
+                <div>
+                    <strong>AI Engine</strong>
+                    <small>System Online</small>
+                </div>
+            </div>
+
+            <div class="version">
+                DriveGuard AI v1.0
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- ================= MAIN ================= -->
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div>
+                <p class="topbar-label">INTELLIGENT DRIVER SAFETY</p>
+
+                <h1>
+                    {% block page_title %}
+                    Dashboard
+                    {% endblock %}
+                </h1>
+            </div>
+
+
+            <div class="topbar-right">
+
+                <div class="live-status">
+                    <span class="status-dot"></span>
+                    SYSTEM LIVE
+                </div>
+
+                <div class="profile">
+                    <div class="profile-avatar">{{ request.user.username|first|upper }}</div>
+                    <div>
+                        <strong>{{ request.user.username }}</strong>
+                        <small>Monitoring</small>
+                    </div>
+                    <form method="post" action="{% url 'logout' %}" style="margin:0 0 0 12px">
+                        {% csrf_token %}
+                        <button type="submit" class="logout-btn">Logout</button>
+                    </form>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- PAGE CONTENT -->
+
+        <section class="page-content">
+
+            {% block content %}
+            {% endblock %}
+
+        </section>
+
+    </main>
+
+
+    <script src="{% static 'js/app.js' %}"></script>
+
+</body>
+</html>

@@ -1,0 +1,1677 @@
+{% extends "dashboard/base.html" %}
+
+
+{% block title %}
+Analytics | DriveGuard AI
+{% endblock %}
+
+
+{% block page_title %}
+Driver Analytics
+{% endblock %}
+
+
+{% block content %}
+
+
+<div class="page-header">
+
+    <h1>
+        Driver Analytics
+    </h1>
+
+    <p>
+        Long-term analysis of driver safety, drowsiness,
+        distraction and risk behaviour.
+    </p>
+
+</div>
+
+
+{% if analytics %}
+
+
+<div class="analytics-page-container">
+
+
+    <!-- =====================================================
+         OVERVIEW KPI
+    ====================================================== -->
+
+    <div class="analytics-kpi-grid">
+
+
+        <!-- SAFETY SCORE -->
+
+        <div class="analytics-kpi">
+
+            <span class="kpi-label">
+                SAFETY SCORE
+            </span>
+
+            <strong>
+                {{ analytics.average_safety_score|floatformat:0 }}
+            </strong>
+
+            <small>
+                Average
+            </small>
+
+        </div>
+
+
+        <!-- AVERAGE RISK -->
+
+        <div class="analytics-kpi">
+
+            <span class="kpi-label">
+                AVERAGE RISK
+            </span>
+
+            <strong>
+                {{ analytics.average_final_risk|floatformat:1 }}
+            </strong>
+
+            <small>
+                / 100
+            </small>
+
+        </div>
+
+
+        <!-- TOTAL SESSIONS -->
+
+        <div class="analytics-kpi">
+
+            <span class="kpi-label">
+                TOTAL SESSIONS
+            </span>
+
+            <strong>
+                {{ analytics.total_sessions }}
+            </strong>
+
+            <small>
+                Recorded
+            </small>
+
+        </div>
+
+
+        <!-- DRIVE TIME -->
+
+        <div class="analytics-kpi">
+
+            <span class="kpi-label">
+                DRIVE TIME
+            </span>
+
+            <strong>
+                {{ analytics.total_drive_time|floatformat:1 }}
+            </strong>
+
+            <small>
+                Seconds
+            </small>
+
+        </div>
+
+
+    </div>
+
+
+
+    <!-- =====================================================
+         RISK OVERVIEW
+    ====================================================== -->
+
+    <div class="details-card">
+
+
+        <div class="details-card-header">
+
+            <div>
+
+                <span class="details-label">
+                    RISK OVERVIEW
+                </span>
+
+                <h2>
+                    Driver Risk Intelligence
+                </h2>
+
+            </div>
+
+        </div>
+
+
+        <div class="analytics-grid">
+
+
+            <!-- AVERAGE RISK -->
+
+            <div class="analytics-item">
+
+                <span>
+                    AVERAGE RISK
+                </span>
+
+                <strong>
+                    {{ analytics.average_risk|floatformat:1 }}
+                </strong>
+
+            </div>
+
+
+            <!-- MAXIMUM RISK -->
+
+            <div class="analytics-item">
+
+                <span>
+                    MAXIMUM RISK
+                </span>
+
+                <strong>
+                    {{ analytics.maximum_risk|floatformat:1 }}
+                </strong>
+
+            </div>
+
+
+            <!-- AVERAGE EAR -->
+
+            <div class="analytics-item">
+
+                <span>
+                    AVERAGE EAR
+                </span>
+
+                <strong>
+                    {{ analytics.average_ear|floatformat:3 }}
+                </strong>
+
+            </div>
+
+
+            <!-- MINIMUM EAR -->
+
+            <div class="analytics-item">
+
+                <span>
+                    MINIMUM EAR
+                </span>
+
+                <strong>
+                    {{ analytics.minimum_ear|floatformat:3 }}
+                </strong>
+
+            </div>
+
+
+            <!-- AVERAGE PERCLOS -->
+
+            <div class="analytics-item">
+
+                <span>
+                    AVERAGE PERCLOS
+                </span>
+
+                <strong>
+                    {{ analytics.average_perclos|floatformat:1 }}%
+                </strong>
+
+            </div>
+
+
+            <!-- MAXIMUM PERCLOS -->
+
+            <div class="analytics-item">
+
+                <span>
+                    MAX PERCLOS
+                </span>
+
+                <strong>
+                    {{ analytics.maximum_perclos|floatformat:1 }}%
+                </strong>
+
+            </div>
+
+
+            <!-- AVERAGE MAR -->
+
+            <div class="analytics-item">
+
+                <span>
+                    AVERAGE MAR
+                </span>
+
+                <strong>
+                    {{ analytics.average_mar|floatformat:3 }}
+                </strong>
+
+            </div>
+
+
+            <!-- MAXIMUM MAR -->
+
+            <div class="analytics-item">
+
+                <span>
+                    MAX MAR
+                </span>
+
+                <strong>
+                    {{ analytics.maximum_mar|floatformat:3 }}
+                </strong>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =====================================================
+         DRIVER BEHAVIOUR
+    ====================================================== -->
+
+    <div class="details-card">
+
+
+        <div class="details-card-header">
+
+            <div>
+
+                <span class="details-label">
+                    DRIVER BEHAVIOUR
+                </span>
+
+                <h2>
+                    Attention & Fatigue Indicators
+                </h2>
+
+            </div>
+
+        </div>
+
+
+        <div class="analytics-grid">
+
+
+            <!-- BLINK RATE -->
+
+            <div class="analytics-item">
+
+                <span>
+                    BLINK RATE
+                </span>
+
+                <strong>
+                    {{ analytics.average_blink_rate|floatformat:1 }}
+                    /min
+                </strong>
+
+            </div>
+
+
+            <!-- MAX YAWS -->
+
+            <div class="analytics-item">
+
+                <span>
+                    MAX YAWS
+                </span>
+
+                <strong>
+                    {{ analytics.maximum_yawns }}
+                </strong>
+
+            </div>
+
+
+            <!-- TOTAL SAMPLES -->
+
+            <div class="analytics-item">
+
+                <span>
+                    TOTAL SAMPLES
+                </span>
+
+                <strong>
+                    {{ analytics.total_samples }}
+                </strong>
+
+            </div>
+
+
+            <!-- TOTAL EVENTS -->
+
+            <div class="analytics-item">
+
+                <span>
+                    TOTAL EVENTS
+                </span>
+
+                <strong>
+                    {{ analytics.total_events }}
+                </strong>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =====================================================
+         EVENT ANALYTICS
+    ====================================================== -->
+
+    <div class="details-card">
+
+
+        <div class="details-card-header">
+
+            <div>
+
+                <span class="details-label">
+                    EVENT ANALYTICS
+                </span>
+
+                <h2>
+                    Safety Event Distribution
+                </h2>
+
+            </div>
+
+        </div>
+
+
+        <div class="analytics-grid">
+
+
+            <!-- DROWSINESS -->
+
+            <div class="analytics-item">
+
+                <span>
+                    DROWSINESS
+                </span>
+
+                <strong>
+                    {{ analytics.drowsiness_events }}
+                </strong>
+
+            </div>
+
+
+            <!-- WARNINGS -->
+
+            <div class="analytics-item">
+
+                <span>
+                    WARNINGS
+                </span>
+
+                <strong>
+                    {{ analytics.warning_events }}
+                </strong>
+
+            </div>
+
+
+            <!-- HIGH RISK -->
+
+            <div class="analytics-item">
+
+                <span>
+                    HIGH RISK
+                </span>
+
+                <strong>
+                    {{ analytics.high_risk_events }}
+                </strong>
+
+            </div>
+
+
+            <!-- CRITICAL -->
+
+            <div class="analytics-item">
+
+                <span>
+                    CRITICAL
+                </span>
+
+                <strong>
+                    {{ analytics.critical_events }}
+                </strong>
+
+            </div>
+
+
+            <!-- RECOVERIES -->
+
+            <div class="analytics-item">
+
+                <span>
+                    RECOVERIES
+                </span>
+
+                <strong>
+                    {{ analytics.recovery_events }}
+                </strong>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =====================================================
+         ANALYTICS CHARTS
+    ====================================================== -->
+
+
+    {{ chart_data|json_script:"analytics-chart-data" }}
+
+
+    <div class="analytics-chart-grid">
+
+
+        <!-- =================================================
+             SESSION RISK CHART
+        ================================================== -->
+
+        <div class="details-card analytics-chart-card">
+
+
+            <div class="details-card-header">
+
+                <div>
+
+                    <span class="details-label">
+                        SESSION PERFORMANCE
+                    </span>
+
+                    <h2>
+                        Session Risk Comparison
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+            <div class="analytics-chart-container">
+
+                <canvas
+                    id="sessionRiskAnalyticsChart">
+                </canvas>
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- =================================================
+             EVENT DISTRIBUTION CHART
+        ================================================== -->
+
+        <div class="details-card analytics-chart-card">
+
+
+            <div class="details-card-header">
+
+                <div>
+
+                    <span class="details-label">
+                        SAFETY EVENTS
+                    </span>
+
+                    <h2>
+                        Event Distribution
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+            <div class="analytics-chart-container">
+
+                <canvas
+                    id="eventDistributionChart">
+                </canvas>
+
+            </div>
+
+
+        </div>
+
+        <!-- =====================================================
+     DROWSINESS INTELLIGENCE
+====================================================== -->
+
+<div class="details-card drowsiness-intelligence-card">
+
+    <div class="details-card-header">
+
+        <div>
+
+            <span class="details-label">
+                DROWSINESS INTELLIGENCE
+            </span>
+
+            <h2>
+                Fatigue & Eye Behaviour
+            </h2>
+
+        </div>
+
+    </div>
+
+
+    <div class="drowsiness-chart-container">
+
+        <canvas
+            id="drowsinessTrendChart">
+        </canvas>
+
+    </div>
+
+</div>
+</div>
+
+<!-- =====================================================
+     DISTRACTION INTELLIGENCE
+====================================================== -->
+
+<div class="details-card distraction-intelligence-card">
+
+    <div class="details-card-header">
+
+        <div>
+
+            <span class="details-label">
+                DISTRACTION INTELLIGENCE
+            </span>
+
+            <h2>
+                Attention & Distraction Behaviour
+            </h2>
+
+        </div>
+
+    </div>
+
+
+    <div class="distraction-chart-container">
+
+        <canvas
+            id="distractionTrendChart">
+        </canvas>
+
+    </div>
+
+</div>
+<!-- =====================================================
+     PHONE BEHAVIOUR INTELLIGENCE
+====================================================== -->
+
+<div class="details-card phone-intelligence-card">
+
+    <div class="details-card-header">
+
+        <div>
+
+            <span class="details-label">
+                PHONE BEHAVIOUR
+            </span>
+
+            <h2>
+                Phone Presence & Interaction
+            </h2>
+
+        </div>
+
+    </div>
+
+
+    <div class="phone-chart-container">
+
+        <canvas
+            id="phoneBehaviourChart">
+        </canvas>
+
+    </div>
+
+</div>
+
+
+    <!-- =====================================================
+         CHART JAVASCRIPT
+    ====================================================== -->
+
+
+    <script>
+
+    document.addEventListener(
+        "DOMContentLoaded",
+        function () {
+
+
+            /* =================================================
+               GET CHART DATA
+            ================================================= */
+
+            const dataElement =
+                document.getElementById(
+                    "analytics-chart-data"
+                );
+
+
+            if (!dataElement) {
+
+                return;
+
+            }
+
+
+            const chartData =
+                JSON.parse(
+                    dataElement.textContent
+                );
+
+
+
+            /* =================================================
+               SESSION RISK CHART
+            ================================================= */
+
+            const sessionCanvas =
+                document.getElementById(
+                    "sessionRiskAnalyticsChart"
+                );
+
+
+            if (
+                sessionCanvas &&
+                chartData.sessions
+            ) {
+
+
+                const sessionLabels =
+                    chartData.sessions.map(
+                        function (item) {
+
+                            return (
+                                "Session #" +
+                                item.id
+                            );
+
+                        }
+                    );
+
+
+                const sessionRisks =
+                    chartData.sessions.map(
+                        function (item) {
+
+                            return Number(
+                                item.risk || 0
+                            );
+
+                        }
+                    );
+
+
+                new Chart(
+                    sessionCanvas,
+                    {
+
+                        type: "line",
+
+
+                        data: {
+
+                            labels:
+                                sessionLabels,
+
+
+                            datasets: [
+
+                                {
+
+                                    label:
+                                        "Final Risk",
+
+
+                                    data:
+                                        sessionRisks,
+
+
+                                    tension:
+                                        0.35,
+
+
+                                    fill:
+                                        true,
+
+
+                                    borderWidth:
+                                        2,
+
+
+                                    pointRadius:
+                                        5,
+
+
+                                    pointHoverRadius:
+                                        8,
+
+
+                                    pointBackgroundColor:
+                                        "#ff8a1f",
+
+
+                                    pointBorderColor:
+                                        "#ffffff"
+
+                                }
+
+                            ]
+
+                        },
+
+
+                        options: {
+
+                            responsive:
+                                true,
+
+
+                            maintainAspectRatio:
+                                false,
+
+
+                            scales: {
+
+                                y: {
+
+                                    min:
+                                        0,
+
+
+                                    max:
+                                        100,
+
+
+                                    ticks: {
+
+                                        stepSize:
+                                            20
+
+                                    }
+
+                                }
+
+                            },
+
+
+                            plugins: {
+
+                                legend: {
+
+                                    display:
+                                        true
+
+                                },
+
+
+                                tooltip: {
+
+                                    callbacks: {
+
+                                        afterLabel:
+                                            function (
+                                                context
+                                            ) {
+
+
+                                                const index =
+                                                    context.dataIndex;
+
+
+                                                const session =
+                                                    chartData
+                                                    .sessions[
+                                                        index
+                                                    ];
+
+
+                                                return (
+                                                    "State: " +
+                                                    session.state
+                                                );
+
+                                            }
+
+                                    }
+
+                                }
+
+                            }
+
+                        }
+
+                    }
+                );
+
+            }
+
+
+
+            /* =================================================
+               EVENT DISTRIBUTION CHART
+            ================================================== */
+
+            const eventCanvas =
+                document.getElementById(
+                    "eventDistributionChart"
+                );
+
+
+            if (
+                eventCanvas &&
+                chartData.events
+            ) {
+
+
+                const eventLabels =
+                    chartData.events.map(
+                        function (item) {
+
+                            return item.type;
+
+                        }
+                    );
+
+
+                const eventCounts =
+                    chartData.events.map(
+                        function (item) {
+
+                            return Number(
+                                item.count || 0
+                            );
+
+                        }
+                    );
+
+
+                new Chart(
+                    eventCanvas,
+                    {
+
+                        type: "bar",
+
+
+                        data: {
+
+                            labels:
+                                eventLabels,
+
+
+                            datasets: [
+
+                                {
+
+                                    label:
+                                        "Events",
+
+
+                                    data:
+                                        eventCounts,
+
+
+                                    borderWidth:
+                                        1,
+
+
+                                    borderRadius:
+                                        8,
+
+
+                                    backgroundColor:
+                                        "#62d7ff",
+
+
+                                    borderColor:
+                                        "#62d7ff"
+
+                                }
+
+                            ]
+
+                        },
+
+
+                        options: {
+
+                            responsive:
+                                true,
+
+
+                            maintainAspectRatio:
+                                false,
+
+
+                            scales: {
+
+                                y: {
+
+                                    beginAtZero:
+                                        true,
+
+
+                                    ticks: {
+
+                                        precision:
+                                            0
+
+                                    }
+
+                                }
+
+                            },
+
+
+                            plugins: {
+
+                                legend: {
+
+                                    display:
+                                        false
+
+                                }
+
+                            }
+
+                        }
+
+                    }
+                );
+
+            }
+
+
+            
+
+        /* =================================================
+   DISTRACTION INTELLIGENCE CHART
+================================================= */
+
+const distractionCanvas =
+    document.getElementById(
+        "distractionTrendChart"
+    );
+
+
+if (
+    distractionCanvas &&
+    chartData.distraction
+) {
+
+    const distractionLabels =
+        chartData.distraction.map(
+            function (item) {
+
+                return (
+                    "Session #" +
+                    item.session_id
+                );
+
+            }
+        );
+
+
+    const distractionValues =
+        chartData.distraction.map(
+            function (item) {
+
+                return Number(
+                    item.distraction_samples || 0
+                );
+
+            }
+        );
+
+
+    const headAwayValues =
+        chartData.distraction.map(
+            function (item) {
+
+                return Number(
+                    item.head_away_samples || 0
+                );
+
+            }
+        );
+
+
+    const gazeAwayValues =
+        chartData.distraction.map(
+            function (item) {
+
+                return Number(
+                    item.gaze_away_samples || 0
+                );
+
+            }
+        );
+
+
+    new Chart(
+        distractionCanvas,
+        {
+
+            type: "bar",
+
+            data: {
+
+                labels:
+                    distractionLabels,
+
+                datasets: [
+
+                    {
+
+                        label:
+                            "Distraction Samples",
+
+                        data:
+                            distractionValues,
+
+                        backgroundColor:
+                            "#ff8a1f",
+
+                        borderColor:
+                            "#ff8a1f",
+
+                        borderWidth:
+                            1,
+
+                        borderRadius:
+                            7
+
+                    },
+
+
+                    {
+
+                        label:
+                            "Head Away",
+
+                        data:
+                            headAwayValues,
+
+                        backgroundColor:
+                            "#62d7ff",
+
+                        borderColor:
+                            "#62d7ff",
+
+                        borderWidth:
+                            1,
+
+                        borderRadius:
+                            7
+
+                    },
+
+
+                    {
+
+                        label:
+                            "Gaze Away",
+
+                        data:
+                            gazeAwayValues,
+
+                        backgroundColor:
+                            "#36d6a0",
+
+                        borderColor:
+                            "#36d6a0",
+
+                        borderWidth:
+                            1,
+
+                        borderRadius:
+                            7
+
+                    }
+
+                ]
+
+            },
+
+
+            options: {
+
+                responsive:
+                    true,
+
+                maintainAspectRatio:
+                    false,
+
+                scales: {
+
+                    y: {
+
+                        beginAtZero:
+                            true,
+
+                        ticks: {
+
+                            precision:
+                                0
+
+                        },
+
+                        title: {
+
+                            display:
+                                true,
+
+                            text:
+                                "Samples"
+
+                        }
+
+                    }
+
+                },
+
+                plugins: {
+
+                    tooltip: {
+
+                        callbacks: {
+
+                            footer:
+                                function (
+                                    tooltipItems
+                                ) {
+
+                                    return (
+                                        "Higher values indicate " +
+                                        "more recorded evidence."
+                                    );
+
+                                }
+
+                        }
+
+                    }
+
+                }
+
+            }
+
+            
+
+        }
+
+        
+    );
+
+}
+
+/* =================================================
+   PHONE BEHAVIOUR INTELLIGENCE
+================================================= */
+
+const phoneCanvas =
+    document.getElementById(
+        "phoneBehaviourChart"
+    );
+
+
+if (
+    phoneCanvas &&
+    chartData.phone
+) {
+
+    const phoneLabels =
+        chartData.phone.map(
+            function (item) {
+
+                return (
+                    "Session #" +
+                    item.session_id
+                );
+
+            }
+        );
+
+
+    const phonePresenceValues =
+        chartData.phone.map(
+            function (item) {
+
+                return Number(
+                    item.phone_presence_samples || 0
+                );
+
+            }
+        );
+
+
+    const phoneInteractionValues =
+        chartData.phone.map(
+            function (item) {
+
+                return Number(
+                    item.phone_interaction_samples || 0
+                );
+
+            }
+        );
+
+
+    new Chart(
+        phoneCanvas,
+        {
+
+            type: "bar",
+
+            data: {
+
+                labels:
+                    phoneLabels,
+
+                datasets: [
+
+                    {
+
+                        label:
+                            "Phone Present",
+
+                        data:
+                            phonePresenceValues,
+
+                        backgroundColor:
+                            "#62d7ff",
+
+                        borderColor:
+                            "#62d7ff",
+
+                        borderWidth:
+                            1,
+
+                        borderRadius:
+                            7
+
+                    },
+
+
+                    {
+
+                        label:
+                            "Phone Interaction",
+
+                        data:
+                            phoneInteractionValues,
+
+                        backgroundColor:
+                            "#ff8a1f",
+
+                        borderColor:
+                            "#ff8a1f",
+
+                        borderWidth:
+                            1,
+
+                        borderRadius:
+                            7
+
+                    }
+
+                ]
+
+            },
+
+
+            options: {
+
+                responsive:
+                    true,
+
+                maintainAspectRatio:
+                    false,
+
+                scales: {
+
+                    y: {
+
+                        beginAtZero:
+                            true,
+
+                        ticks: {
+
+                            precision:
+                                0
+
+                        },
+
+                        title: {
+
+                            display:
+                                true,
+
+                            text:
+                                "Recorded Samples"
+
+                        }
+
+                    }
+
+                },
+
+                plugins: {
+
+                    tooltip: {
+
+                        callbacks: {
+
+                            footer:
+                                function () {
+
+                                    return (
+                                        "Phone presence alone " +
+                                        "is not classified as distraction."
+                                    );
+
+                                }
+
+                        }
+
+                    }
+
+                }
+
+            }
+
+        }
+
+    );
+
+}
+
+/* =================================================
+   DROWSINESS INTELLIGENCE CHART
+================================================= */
+
+const drowsinessCanvas =
+    document.getElementById(
+        "drowsinessTrendChart"
+    );
+
+
+if (
+    drowsinessCanvas &&
+    chartData.drowsiness
+) {
+
+    const drowsinessLabels =
+        chartData.drowsiness.map(
+            function (item) {
+
+                return (
+                    "Session #" +
+                    item.session_id
+                );
+
+            }
+        );
+
+
+    const perclosValues =
+        chartData.drowsiness.map(
+            function (item) {
+
+                return Number(
+                    item.average_perclos || 0
+                );
+
+            }
+        );
+
+
+    const maximumPerclosValues =
+        chartData.drowsiness.map(
+            function (item) {
+
+                return Number(
+                    item.maximum_perclos || 0
+                );
+
+            }
+        );
+
+
+    new Chart(
+        drowsinessCanvas,
+        {
+
+            type: "line",
+
+            data: {
+
+                labels:
+                    drowsinessLabels,
+
+                datasets: [
+
+                    {
+
+                        label:
+                            "Average PERCLOS",
+
+                        data:
+                            perclosValues,
+
+                        tension:
+                            0.35,
+
+                        borderWidth:
+                            2,
+
+                        pointRadius:
+                            5,
+
+                        pointHoverRadius:
+                            8,
+
+                        fill:
+                            true,
+
+                        borderColor:
+                            "#ff8a1f",
+
+                        backgroundColor:
+                            "rgba(255,138,31,0.12)"
+
+                    },
+
+
+                    {
+
+                        label:
+                            "Maximum PERCLOS",
+
+                        data:
+                            maximumPerclosValues,
+
+                        tension:
+                            0.35,
+
+                        borderWidth:
+                            2,
+
+                        pointRadius:
+                            4,
+
+                        pointHoverRadius:
+                            7,
+
+                        fill:
+                            false,
+
+                        borderColor:
+                            "#ff5368"
+
+                    }
+
+                ]
+
+            },
+
+
+            options: {
+
+                responsive:
+                    true,
+
+                maintainAspectRatio:
+                    false,
+
+                scales: {
+
+                    y: {
+
+                        beginAtZero:
+                            true,
+
+                        title: {
+
+                            display:
+                                true,
+
+                            text:
+                                "PERCLOS (%)"
+
+                        }
+
+                    }
+
+                },
+
+                plugins: {
+
+                    tooltip: {
+
+                        callbacks: {
+
+                            afterBody:
+                                function (
+                                    context
+                                ) {
+
+                                    const index =
+                                        context[0]
+                                        .dataIndex;
+
+                                    const item =
+                                        chartData
+                                        .drowsiness[
+                                            index
+                                        ];
+
+                                    return [
+
+                                        "Average EAR: " +
+                                        Number(
+                                            item.average_ear
+                                        ).toFixed(3),
+
+                                        "Max Yawns: " +
+                                        item.maximum_yawns,
+
+                                        "Blink Rate: " +
+                                        Number(
+                                            item.average_blink_rate
+                                        ).toFixed(1) +
+                                        "/min"
+
+                                    ];
+
+                                }
+
+                        }
+
+                    }
+
+                }
+
+            }
+
+            
+
+        }
+
+        
+    );
+
+}
+
+        }
+
+            
+        
+    );
+
+    </script>
+
+
+</div>
+
+
+{% else %}
+
+
+<!-- =====================================================
+     NO ANALYTICS
+====================================================== -->
+
+
+<div class="empty-state">
+
+    <h2>
+        No Analytics Available
+    </h2>
+
+    <p>
+        Start a driver monitoring session
+        to generate analytics.
+    </p>
+
+</div>
+
+
+{% endif %}
+
+
+{% endblock %}

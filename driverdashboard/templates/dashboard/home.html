@@ -1,0 +1,850 @@
+{% extends 'dashboard/base.html' %}
+
+
+{% block title %}
+DriveGuard AI | Overview
+{% endblock %}
+
+
+{% block page_title %}
+Driver Safety Overview
+{% endblock %}
+
+
+{% block content %}
+
+
+<!-- =====================================================
+     WELCOME CARD
+===================================================== -->
+
+<div class="welcome-card">
+
+    <div>
+
+        <span class="eyebrow">
+            WELCOME TO DRIVEGUARD AI
+        </span>
+
+        <h2>
+            Intelligent Driver
+            <span>Safety Monitoring</span>
+        </h2>
+
+        <p>
+            Real-time drowsiness, distraction and driver
+            behaviour intelligence system.
+        </p>
+
+    </div>
+
+
+    <div class="welcome-status">
+
+        <span class="status-dot"></span>
+
+        AI ENGINE ONLINE
+
+    </div>
+
+</div>
+
+
+
+<!-- =====================================================
+     SAFETY OVERVIEW HEADER
+===================================================== -->
+
+<div class="section-heading">
+
+    <div>
+
+        <span>
+            REAL-TIME INTELLIGENCE
+        </span>
+
+        <h3>
+            Safety Overview
+        </h3>
+
+    </div>
+
+
+    <div class="live-indicator">
+
+        <span class="status-dot"></span>
+
+        LIVE DATA
+
+    </div>
+
+</div>
+
+
+
+<!-- =====================================================
+     SAFETY STATISTICS GRID
+===================================================== -->
+
+<div class="stats-grid">
+
+
+    <!-- =================================================
+         SAFETY SCORE
+    ================================================== -->
+
+    <div class="stat-card safety-card">
+
+        <div class="stat-top">
+
+            <div>
+
+                <span class="stat-label">
+                    SAFETY SCORE
+                </span>
+
+
+                <h4>
+
+                    {% if latest_session %}
+
+                        {{ latest_session.safety_score }}
+
+                    {% else %}
+
+                        --
+
+                    {% endif %}
+
+                    <span>/100</span>
+
+                </h4>
+
+            </div>
+
+
+            <div class="stat-icon">
+                ◉
+            </div>
+
+        </div>
+
+
+        <div class="progress-bar">
+
+            {% if latest_session %}
+
+                <div class="progress-fill safety-progress"></div>
+
+            {% else %}
+
+                <div class="progress-fill safety-progress no-score"></div>
+
+            {% endif %}
+
+        </div>
+
+
+        <p class="stat-description">
+
+            {% if latest_session %}
+
+                Session #{{ latest_session.id }}
+                &nbsp;·&nbsp;
+                {{ latest_session.final_state }}
+
+            {% else %}
+
+                No recorded session
+
+            {% endif %}
+
+        </p>
+
+    </div>
+
+
+
+    <!-- =================================================
+         DROWSINESS
+    ================================================== -->
+
+    <div class="stat-card">
+
+        <div class="stat-top">
+
+            <div>
+
+                <span class="stat-label">
+                    DROWSINESS
+                </span>
+
+
+                <h4 class="normal-text">
+
+                    {% if latest_sample %}
+
+                        {{ latest_sample.drowsiness_state }}
+
+                    {% else %}
+
+                        NO DATA
+
+                    {% endif %}
+
+                </h4>
+
+            </div>
+
+
+            <div class="stat-icon green-icon">
+                ◉
+            </div>
+
+        </div>
+
+
+        <div class="metric-row">
+
+            <span>
+                PERCLOS
+            </span>
+
+
+            <strong>
+
+                {% if latest_sample %}
+
+                    {{ latest_sample.perclos|floatformat:1 }}%
+
+                {% else %}
+
+                    --
+
+                {% endif %}
+
+            </strong>
+
+        </div>
+
+
+        <div class="metric-row">
+
+            <span>
+                EAR
+            </span>
+
+
+            <strong>
+
+                {% if latest_sample %}
+
+                    {{ latest_sample.ear|floatformat:3 }}
+
+                {% else %}
+
+                    --
+
+                {% endif %}
+
+            </strong>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =================================================
+         DISTRACTION
+    ================================================== -->
+
+    <div class="stat-card">
+
+        <div class="stat-top">
+
+            <div>
+
+                <span class="stat-label">
+                    DISTRACTION
+                </span>
+
+
+                <h4 class="normal-text">
+
+                    {% if latest_sample %}
+
+                        {{ latest_sample.distraction_state }}
+
+                    {% else %}
+
+                        NO DATA
+
+                    {% endif %}
+
+                </h4>
+
+            </div>
+
+
+            <div class="stat-icon">
+                ◎
+            </div>
+
+        </div>
+
+
+        <div class="metric-row">
+
+            <span>
+                HEAD YAW
+            </span>
+
+
+            <strong>
+
+                {% if latest_sample %}
+
+                    {{ latest_sample.head_yaw|floatformat:1 }}°
+
+                {% else %}
+
+                    --
+
+                {% endif %}
+
+            </strong>
+
+        </div>
+
+
+        <div class="metric-row">
+
+            <span>
+                GAZE
+            </span>
+
+
+            <strong>
+
+                {% if latest_sample %}
+
+                    {{ latest_sample.gaze_direction }}
+
+                {% else %}
+
+                    --
+
+                {% endif %}
+
+            </strong>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =================================================
+         PHONE STATUS
+    ================================================== -->
+
+    <div class="stat-card">
+
+        <div class="stat-top">
+
+            <div>
+
+                <span class="stat-label">
+                    PHONE STATUS
+                </span>
+
+
+                <h4 class="normal-text">
+
+                    {% if latest_sample %}
+
+                        {% if latest_sample.phone_interaction %}
+
+                            INTERACTION
+
+                        {% elif latest_sample.phone_present %}
+
+                            DETECTED
+
+                        {% else %}
+
+                            CLEAR
+
+                        {% endif %}
+
+                    {% else %}
+
+                        NO DATA
+
+                    {% endif %}
+
+                </h4>
+
+            </div>
+
+
+            <div class="stat-icon">
+                ▣
+            </div>
+
+        </div>
+
+
+        <div class="metric-row">
+
+            <span>
+                PHONE
+            </span>
+
+
+            <strong>
+
+                {% if latest_sample %}
+
+                    {% if latest_sample.phone_present %}
+
+                        DETECTED
+
+                    {% else %}
+
+                        NOT DETECTED
+
+                    {% endif %}
+
+                {% else %}
+
+                    --
+
+                {% endif %}
+
+            </strong>
+
+        </div>
+
+
+        <div class="metric-row">
+
+            <span>
+                INTERACTION
+            </span>
+
+
+            <strong>
+
+                {% if latest_sample %}
+
+                    {% if latest_sample.phone_interaction %}
+
+                        ACTIVE
+
+                    {% else %}
+
+                        NONE
+
+                    {% endif %}
+
+                {% else %}
+
+                    --
+
+                {% endif %}
+
+            </strong>
+
+        </div>
+
+    </div>
+
+
+</div>
+<!-- =====================================================
+     ⭐ IMPORTANT:
+     stats-grid CLOSED HERE
+===================================================== -->
+
+
+
+<!-- =====================================================
+     SESSION ANALYTICS HEADER
+===================================================== -->
+
+<div class="analytics-header">
+
+    <div>
+
+        <span>
+            TRIP INTELLIGENCE
+        </span>
+
+        <h3>
+            Session Analytics
+        </h3>
+
+    </div>
+
+
+    {% if latest_session %}
+
+        <div class="session-badge">
+
+            SESSION #{{ latest_session.id }}
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+
+
+<!-- =====================================================
+     SESSION ANALYTICS GRID
+===================================================== -->
+
+<div class="analytics-grid">
+
+
+    <!-- =================================================
+         SESSION DURATION
+    ================================================== -->
+
+    <div class="analytics-card">
+
+        <span class="analytics-label">
+            SESSION DURATION
+        </span>
+
+
+        <h4>
+
+            {% if latest_session %}
+
+                {{ latest_session.duration_seconds|floatformat:1 }}s
+
+            {% else %}
+
+                --
+
+            {% endif %}
+
+        </h4>
+
+
+        <p>
+            Recorded driving session
+        </p>
+
+    </div>
+
+
+
+    <!-- =================================================
+         AVERAGE RISK
+    ================================================== -->
+
+    <div class="analytics-card">
+
+        <span class="analytics-label">
+            AVERAGE RISK
+        </span>
+
+
+        <h4>
+
+            {% if session_analytics %}
+
+                {{ session_analytics.average_risk|floatformat:1 }}
+
+                <small>/100</small>
+
+            {% else %}
+
+                --
+
+            {% endif %}
+
+        </h4>
+
+
+        <p>
+            Average session risk
+        </p>
+
+    </div>
+
+
+
+    <!-- =================================================
+         MAXIMUM RISK
+    ================================================== -->
+
+    <div class="analytics-card">
+
+        <span class="analytics-label">
+            MAXIMUM RISK
+        </span>
+
+
+        <h4>
+
+            {% if session_analytics %}
+
+                {{ session_analytics.maximum_risk|floatformat:1 }}
+
+                <small>/100</small>
+
+            {% else %}
+
+                --
+
+            {% endif %}
+
+        </h4>
+
+
+        <p>
+            Highest recorded risk
+        </p>
+
+    </div>
+
+
+
+    <!-- =================================================
+         DROWSINESS
+    ================================================== -->
+
+    <div class="analytics-card">
+
+        <span class="analytics-label">
+            DROWSINESS
+        </span>
+
+
+        <h4>
+
+            {% if session_analytics %}
+
+                {{ session_analytics.drowsiness_samples }}
+
+            {% else %}
+
+                --
+
+            {% endif %}
+
+        </h4>
+
+
+        <p>
+            Non-normal samples
+        </p>
+
+    </div>
+
+
+
+    <!-- =================================================
+         DISTRACTION
+    ================================================== -->
+
+    <div class="analytics-card">
+
+        <span class="analytics-label">
+            DISTRACTION
+        </span>
+
+
+        <h4>
+
+            {% if session_analytics %}
+
+                {{ session_analytics.distraction_samples }}
+
+            {% else %}
+
+                --
+
+            {% endif %}
+
+        </h4>
+
+
+        <p>
+            Non-normal samples
+        </p>
+
+    </div>
+
+
+
+    <!-- =================================================
+         PHONE INTERACTION
+    ================================================== -->
+
+    <div class="analytics-card">
+
+        <span class="analytics-label">
+            PHONE INTERACTION
+        </span>
+
+
+        <h4>
+
+            {% if session_analytics %}
+
+                {{ session_analytics.phone_interaction_samples }}
+
+            {% else %}
+
+                --
+
+            {% endif %}
+
+        </h4>
+
+
+        <p>
+            Interaction samples
+        </p>
+
+    </div>
+
+
+
+    <!-- =================================================
+         AVERAGE EAR
+    ================================================== -->
+
+    <div class="analytics-card">
+
+        <span class="analytics-label">
+            AVERAGE EAR
+        </span>
+
+
+        <h4>
+
+            {% if session_analytics %}
+
+                {{ session_analytics.average_ear|floatformat:3 }}
+
+            {% else %}
+
+                --
+
+            {% endif %}
+
+        </h4>
+
+
+        <p>
+            Eye aspect ratio
+        </p>
+
+    </div>
+
+
+
+    <!-- =================================================
+         MAX PERCLOS
+    ================================================== -->
+
+    <div class="analytics-card">
+
+        <span class="analytics-label">
+            MAX PERCLOS
+        </span>
+
+
+        <h4>
+
+            {% if session_analytics %}
+
+                {{ session_analytics.maximum_perclos|floatformat:1 }}%
+
+            {% else %}
+
+                --
+
+            {% endif %}
+
+        </h4>
+
+
+        <p>
+            Maximum eye closure ratio
+        </p>
+
+    </div>
+
+
+</div>
+
+<!-- =====================================================
+     RISK TIMELINE
+===================================================== -->
+
+<div class="risk-section">
+
+    <div class="risk-header">
+
+        <div>
+            <span>LIVE RISK INTELLIGENCE</span>
+
+            <h3>
+                Risk Timeline
+            </h3>
+        </div>
+
+        {% if latest_session %}
+            <div class="session-badge">
+                SESSION #{{ latest_session.id }}
+            </div>
+        {% endif %}
+
+    </div>
+
+
+    <div class="risk-chart-card">
+
+        <div class="chart-info">
+
+            <div>
+                <span>RISK SCORE</span>
+                <strong>0 — 100</strong>
+            </div>
+
+            <div class="chart-status">
+                <span class="status-dot"></span>
+                SESSION DATA
+            </div>
+
+        </div>
+
+
+        <div class="chart-container">
+
+            <canvas id="riskTimelineChart"></canvas>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     RISK TIMELINE DATA
+===================================================== -->
+
+{{ risk_timeline|json_script:"risk-timeline-data" }}
+
+
+{% endblock %}
